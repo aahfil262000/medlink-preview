@@ -40,34 +40,10 @@ export default function HospitalModal({ open, onClose }: Props) {
     setStatus("submitting");
     setErrorMessage(null);
 
-    const formData = new FormData(e.currentTarget);
-    const payload: Record<string, unknown> = {};
-    formData.forEach((value, key) => {
-      if (key === "confidential") {
-        payload[key] = value === "on" || value === "true";
-        return;
-      }
-      payload[key] = value === "" ? null : value;
-    });
-    if (!("confidential" in payload)) payload.confidential = false;
-
-    try {
-      const res = await fetch("/api/hospital-submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) {
-        const json = await res.json().catch(() => null);
-        throw new Error(json?.error ?? `Submission failed (${res.status})`);
-      }
-      setStatus("success");
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage(
-        err instanceof Error ? err.message : "Unexpected error",
-      );
-    }
+    // Static preview branch: no API to POST to. Simulate a successful submit
+    // so the visual flow is reviewable. Real wiring lives on main.
+    await new Promise((r) => setTimeout(r, 600));
+    setStatus("success");
   };
 
   return (

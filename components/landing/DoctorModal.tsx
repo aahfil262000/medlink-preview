@@ -52,35 +52,10 @@ export default function DoctorModal({ open, onClose }: Props) {
     setStatus("submitting");
     setErrorMessage(null);
 
-    const formData = new FormData(e.currentTarget);
-
-    // CV upload to Supabase Storage happens here in Phase 3. For now we drop it
-    // and submit the rest so the rest of the funnel can be exercised in dev.
-    formData.delete("cv");
-
-    const payload: Record<string, unknown> = {};
-    formData.forEach((value, key) => {
-      payload[key] = value === "" ? null : value;
-    });
-    payload.cv_url = null;
-
-    try {
-      const res = await fetch("/api/doctor-submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) {
-        const json = await res.json().catch(() => null);
-        throw new Error(json?.error ?? `Submission failed (${res.status})`);
-      }
-      setStatus("success");
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage(
-        err instanceof Error ? err.message : "Unexpected error",
-      );
-    }
+    // Static preview branch: no API to POST to. Simulate a successful submit
+    // so the visual flow is reviewable. Real wiring lives on main.
+    await new Promise((r) => setTimeout(r, 600));
+    setStatus("success");
   };
 
   return (
